@@ -1,0 +1,21 @@
+{
+  "name": "music-skills",
+  "displayName": "Music Skills",
+  "description": "Move songs from YouTube, Spotify and Apple Music radio stations into Apple Music playlists, and from YouTube into Spotify playlists. Skips duplicates and picks original versions.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Manav Tiwari",
+    "url": "https://github.com/manavtiwari1"
+  },
+  "homepage": "https://github.com/manavtiwari1/claude-music-skills",
+  "repository": "https://github.com/manavtiwari1/claude-music-skills",
+  "license": "MIT",
+  "keywords": [
+    "apple-music",
+    "spotify",
+    "youtube",
+    "playlist",
+    "music"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}

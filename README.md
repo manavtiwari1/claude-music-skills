@@ -2,12 +2,14 @@
 
 **Move songs between YouTube, Spotify and Apple Music, automatically.**
 
+![Demo: a YouTube Mix link turns into an Apple Music or Spotify playlist](assets/demo.gif)
+
 Two [Claude](https://claude.ai) skills that fill a playlist for you. Send Claude a link, name a playlist, and it reads the track list, finds each song, skips the ones you already have, adds the rest, and lists anything it couldn't find.
 
 | Skill | From | To | Good for |
 |---|---|---|---|
-| [`apple-music-playlist-import`](apple-music-playlist-import/) | YouTube Mixes & videos, Spotify playlists, Apple Music radio stations | Apple Music | iPhone / Apple Music users |
-| [`youtube-to-spotify`](youtube-to-spotify/) | YouTube Mixes & videos, or a list of song names | Spotify | Android / Spotify users |
+| [`apple-music-playlist-import`](skills/apple-music-playlist-import/) | YouTube Mixes & videos, Spotify playlists, Apple Music radio stations | Apple Music | iPhone / Apple Music users |
+| [`youtube-to-spotify`](skills/youtube-to-spotify/) | YouTube Mixes & videos, or a list of song names | Spotify | Android / Spotify users |
 
 ## What they do
 
@@ -30,14 +32,34 @@ Two [Claude](https://claude.ai) skills that fill a playlist for you. Send Claude
 
 ## Install
 
+### Claude Code (one command)
+
+This repo is also a Claude Code plugin marketplace. Inside a Claude Code session:
+
+```
+/plugin install music-skills --marketplace manavtiwari1/claude-music-skills
+```
+
+Or from your shell:
+
+```bash
+claude plugin marketplace add manavtiwari1/claude-music-skills
+claude plugin install music-skills@manav-music-skills
+```
+
+The skills then show up as `/music-skills:apple-music-playlist-import` and `/music-skills:youtube-to-spotify`. Get updates with `claude plugin update music-skills@manav-music-skills`.
+
+### Claude app (claude.ai / desktop)
+
 1. Download this repo (**Code → Download ZIP**) or clone it:
    ```bash
    git clone https://github.com/manavtiwari1/claude-music-skills.git
    ```
-2. Zip the skill folder you want (`apple-music-playlist-import` or `youtube-to-spotify`) and add it to Claude as a custom skill. You can also copy the folder into your Claude Code skills directory (`~/.claude/skills/`).
-3. Start a chat and send a link, for example:
+2. Zip the skill folder you want from `skills/` (`apple-music-playlist-import` or `youtube-to-spotify`) and add it to Claude as a custom skill.
 
-   > Add this to my "Road Trip" playlist on Spotify: https://youtube.com/playlist?list=RD…
+### Then just ask
+
+> Add this to my "Road Trip" playlist on Spotify: https://youtube.com/playlist?list=RD…
 
 ## How they work
 
@@ -56,12 +78,29 @@ Two [Claude](https://claude.ai) skills that fill a playlist for you. Send Claude
 
 ```
 claude-music-skills/
-├── README.md
-├── apple-music-playlist-import/
-│   └── SKILL.md      ← YouTube / Spotify / stations → Apple Music
-└── youtube-to-spotify/
-    └── SKILL.md      ← YouTube → Spotify
+├── .claude-plugin/
+│   ├── plugin.json         ← plugin manifest (music-skills)
+│   ├── marketplace.json    ← lets Claude Code install it by name
+│   └── icon.png
+├── skills/
+│   ├── apple-music-playlist-import/
+│   │   └── SKILL.md        ← YouTube / Spotify / stations → Apple Music
+│   └── youtube-to-spotify/
+│       └── SKILL.md        ← YouTube → Spotify
+├── LICENSE
+└── README.md
 ```
+
+## Feedback & contributing
+
+- If these skills saved you some clicks, please **⭐ star the repo**. It helps other people find it.
+- Found a song that went wrong, or a step that broke? [Open a bug report](https://github.com/manavtiwari1/claude-music-skills/issues/new?template=bug_report.md).
+- Want a new source or direction, like Spotify → Apple Music or YouTube Music? [Suggest it](https://github.com/manavtiwari1/claude-music-skills/issues/new?template=feature_request.md).
+- Pull requests are welcome.
+
+## License
+
+[MIT](LICENSE) © Manav Tiwari
 
 ## Author
 

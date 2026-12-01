@@ -1,0 +1,15 @@
+{
+  "name": "manav-music-skills",
+  "description": "Claude skills by Manav Tiwari that fill your music playlists: YouTube & Spotify → Apple Music, and YouTube → Spotify.",
+  "owner": {
+    "name": "Manav Tiwari",
+    "url": "https://github.com/manavtiwari1"
+  },
+  "plugins": [
+    {
+      "name": "music-skills",
+      "source": "./",
+      "description": "YouTube & Spotify → Apple Music, and YouTube → Spotify playlists. Skips duplicates and picks original versions."
+    }
+  ]
+}
