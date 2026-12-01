@@ -2,7 +2,7 @@
   "name": "playlist-porter",
   "displayName": "Playlist Porter",
   "description": "Playlist Porter: move songs from YouTube Mixes, Spotify playlists and Apple Music radio stations into Apple Music playlists, and from YouTube into Spotify playlists. Skips duplicates and picks original versions.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": {
     "name": "Manav Tiwari",
     "url": "https://github.com/manavtiwari1"
@@ -10,6 +10,9 @@
   "homepage": "https://github.com/manavtiwari1/claude-music-skills",
   "repository": "https://github.com/manavtiwari1/claude-music-skills",
   "license": "MIT",
+  "documentationUrl": "https://github.com/manavtiwari1/claude-music-skills#readme",
+  "supportUrl": "https://github.com/manavtiwari1/claude-music-skills/issues",
+  "privacyPolicyUrl": "https://github.com/manavtiwari1/claude-music-skills/blob/main/PRIVACY.md",
   "keywords": [
     "playlist",
     "apple-music",

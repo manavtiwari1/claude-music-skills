@@ -77,7 +77,7 @@ The skills act in **your own signed-in browser**. In short:
 - **Claude sees** song titles, playlist names, and sometimes your account's display name while it works, as part of your chat.
 - **Nothing is sent** to any other server, and nothing is deleted except a duplicate the Spotify skill itself just added.
 
-Full details: **[PRIVACY.md](PRIVACY.md)**
+Full details: **[Privacy policy](https://github.com/manavtiwari1/claude-music-skills/blob/main/PRIVACY.md)**
 
 ## Notes
 
