@@ -59,7 +59,7 @@ The skills then show up as `/music-skills:apple-music-playlist-import` and `/mus
 
 ### Then just ask
 
-> Add this to my "Road Trip" playlist on Spotify: https://youtube.com/playlist?list=RD…
+> Add this to my "Road Trip" playlist on Spotify: `https://youtube.com/playlist?list=RD…`
 
 ## How they work
 
