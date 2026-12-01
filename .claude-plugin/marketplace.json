@@ -7,9 +7,12 @@
   },
   "plugins": [
     {
-      "name": "music-skills",
+      "name": "playlist-porter",
       "source": "./",
       "description": "YouTube & Spotify → Apple Music, and YouTube → Spotify playlists. Skips duplicates and picks original versions."
     }
-  ]
+  ],
+  "renames": {
+    "music-skills": "playlist-porter"
+  }
 }

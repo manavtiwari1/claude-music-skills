@@ -1,10 +1,10 @@
-# 🎵 Claude Music Skills
+# 🎵 Playlist Porter
 
 **Move songs between YouTube, Spotify and Apple Music, automatically.**
 
 ![Demo: a YouTube Mix link turns into an Apple Music or Spotify playlist](assets/demo.gif)
 
-Two [Claude](https://claude.ai) skills that fill a playlist for you. Send Claude a link, name a playlist, and it reads the track list, finds each song, skips the ones you already have, adds the rest, and lists anything it couldn't find.
+**Playlist Porter** is a pair of [Claude](https://claude.ai) skills that fill a playlist for you. Send Claude a link, name a playlist, and it reads the track list, finds each song, skips the ones you already have, adds the rest, and lists anything it couldn't find.
 
 | Skill | From | To | Good for |
 |---|---|---|---|
@@ -37,17 +37,17 @@ Two [Claude](https://claude.ai) skills that fill a playlist for you. Send Claude
 This repo is also a Claude Code plugin marketplace. Inside a Claude Code session:
 
 ```
-/plugin install music-skills --marketplace manavtiwari1/claude-music-skills
+/plugin install playlist-porter --marketplace manavtiwari1/claude-music-skills
 ```
 
 Or from your shell:
 
 ```bash
 claude plugin marketplace add manavtiwari1/claude-music-skills
-claude plugin install music-skills@manav-music-skills
+claude plugin install playlist-porter@manav-music-skills
 ```
 
-The skills then show up as `/music-skills:apple-music-playlist-import` and `/music-skills:youtube-to-spotify`. Get updates with `claude plugin update music-skills@manav-music-skills`.
+The skills then show up as `/playlist-porter:apple-music-playlist-import` and `/playlist-porter:youtube-to-spotify`. Get updates with `claude plugin update playlist-porter@manav-music-skills`.
 
 ### Claude app (claude.ai / desktop)
 
@@ -91,9 +91,8 @@ Full details: **[PRIVACY.md](PRIVACY.md)**
 ```
 claude-music-skills/
 ├── .claude-plugin/
-│   ├── plugin.json         ← plugin manifest (music-skills)
-│   ├── marketplace.json    ← lets Claude Code install it by name
-│   └── icon.png
+│   ├── plugin.json         ← plugin manifest (Playlist Porter)
+│   └── marketplace.json    ← lets Claude Code install it by name
 ├── skills/
 │   ├── apple-music-playlist-import/
 │   │   └── SKILL.md        ← YouTube / Spotify / stations → Apple Music
