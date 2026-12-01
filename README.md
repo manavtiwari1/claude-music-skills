@@ -52,4 +52,4 @@ claude-apple-music-skill/
 
 ## Author
 
-Made by [Manav Tiwari](https://github.com/manavtiwari1) with Claude.
+Made by [Manav Tiwari](https://github.com/manavtiwari1).
