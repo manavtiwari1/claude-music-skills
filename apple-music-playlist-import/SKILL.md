@@ -1,11 +1,11 @@
 ---
 name: "apple-music-playlist-import"
-description: "Add songs from YouTube Mix/video links or Spotify playlists to an Apple Music playlist via the web player, skipping duplicates and picking original versions."
+description: "Add songs from YouTube Mix/video links, Spotify playlists or Apple Music radio stations to an Apple Music playlist via the web player, skipping duplicates and picking original versions."
 ---
 
 # Apple Music playlist import
 
-Use when the user sends YouTube links (Mixes, artist Mixes, single videos) or a Spotify playlist and wants those songs in Apple Music.
+Use when the user sends YouTube links (Mixes, artist Mixes, single videos), a Spotify playlist or an Apple Music radio station, and wants those songs in an Apple Music playlist.
 
 ## Where to work
 - Use the built-in browser (preferred) for everything. The macOS Music app may be blocked for computer use; Apple Music on the web (music.apple.com) works instead.
@@ -24,6 +24,7 @@ Then run JS (wait ~4s first):
 ```
 **Single YouTube video:** read the page title.
 **Spotify playlist:** open `https://open.spotify.com/embed/playlist/<id>` and use get_page_text — it lists every track with artists. Don't scroll the normal playlist page; it's virtualized and redirects to a sign-up page.
+**Apple Music radio station (`music.apple.com/<storefront>/station/<name>/ra.<id>`):** a station has no fixed list; it keeps generating songs. In the Apple Music tab (with step 5's headers), `POST ${API}/v1/me/stations/next-tracks/<stationId>?limit=10` returns the next batch of songs (`limit` max 10). Call it 3 times for about 30 songs and drop repeats by id. These are already catalog song ids, so skip searching (step 6). This does not start playback. Tell the user it's a radio, so you took the next ~30 songs, and offer another batch.
 
 If YouTube shows a Google "sorry" / not-a-robot page (HTTP 429), never solve it. Ask the user to open the browser pane (Cmd/Ctrl+Shift+B in the Claude desktop app), tick the box, and say "done" — or paste the song names.
 
@@ -50,6 +51,7 @@ const API = 'https://amp-api.music.apple.com';
 - **Search:** `GET ${API}/v1/catalog/${mk.storefrontId}/search?types=songs&limit=4&term=<encoded>` → `results.songs.data[]` (id, attributes.name, artistName, albumName). Loop over all songs in one script and print `[id] name — artist (album)`.
 - **List playlists:** `GET ${API}/v1/me/library/playlists?limit=100`.
 - **Read playlist tracks:** `GET ${API}/v1/me/library/playlists/<pid>/tracks?limit=100`, following `next` until it's gone.
+- **Already in the playlist?** Each playlist track has `attributes.playParams.catalogId`. A candidate is a duplicate if its catalog id matches one of those, or if its name matches after normalizing both (lowercase, drop `(...)`/`[...]` parts and punctuation).
 - **Create playlist with songs:** `POST ${API}/v1/me/library/playlists` body `{attributes:{name, description}, relationships:{tracks:{data:[{id,type:'songs'}]}}}` → 201; the playlist id looks like `p.XXXX`.
 - **Add to existing playlist:** `POST ${API}/v1/me/library/playlists/<pid>/tracks` body `{data:[{id,type:'songs'}]}` → 204.
 

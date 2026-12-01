@@ -4,7 +4,7 @@
 
 A [Claude](https://claude.ai) skill that moves songs from **YouTube** and **Spotify** into an **Apple Music** playlist.
 
-Send Claude a YouTube Mix link, a single YouTube video, or a public Spotify playlist and name a playlist. Claude reads the track list, finds each song on Apple Music, skips the ones already in your playlist, adds the rest, and then lists anything Apple Music doesn't have.
+Send Claude a YouTube Mix link, a single YouTube video, a public Spotify playlist or an Apple Music radio station, and name a playlist. Claude reads the track list, finds each song on Apple Music, skips the ones already in your playlist, adds the rest, and then lists anything Apple Music doesn't have.
 
 ## What it does
 
@@ -12,6 +12,7 @@ Send Claude a YouTube Mix link, a single YouTube video, or a public Spotify play
   - YouTube Mixes (`list=RD…`), including artist Mixes (`list=RDEM…`)
   - single YouTube videos
   - public Spotify playlists (through the embed page, with no login needed)
+  - Apple Music radio stations (takes the station's next ~30 songs, and more on request)
 - **Picks the right version**: the original film soundtrack or the original single, not remixes, lofi, slowed or sped-up versions, karaoke, or covers.
 - **Skips duplicates** that are already in your playlist or repeated within the source.
 - **Adds everything in one go** through Apple Music on the web, then re-reads the playlist to confirm every song landed.
