@@ -65,7 +65,19 @@ The skills then show up as `/music-skills:apple-music-playlist-import` and `/mus
 
 - **Apple Music:** uses the Apple Music web player's own session (MusicKit) in your browser to search the catalog and add songs.
 - **Spotify:** uses the Spotify web player like a person would: the playlist's "Search for songs or episodes" box and its **Add** buttons.
-- **No backend and no API keys.** Everything runs in your own browser, and nothing is sent anywhere else.
+- **No backend and no API keys of your own.** Everything runs in your own browser and talks only to YouTube, Spotify and Apple.
+
+## 🔒 Privacy
+
+The skills act in **your own signed-in browser**. In short:
+
+- **Claude never types your passwords or verification codes.** You sign in yourself.
+- **Apple Music skill:** reuses the Apple Music website's own login session (its developer token and your Music User Token) inside music.apple.com to search and add songs. The tokens go only to Apple and are never printed or saved, but Apple may not intend its web player to be used this way.
+- **Spotify skill:** uses only Spotify's normal buttons and never reads your tokens. New Spotify playlists are **public** by default.
+- **Claude sees** song titles, playlist names, and sometimes your account's display name while it works, as part of your chat.
+- **Nothing is sent** to any other server, and nothing is deleted except a duplicate the Spotify skill itself just added.
+
+Full details: **[PRIVACY.md](PRIVACY.md)**
 
 ## Notes
 
@@ -88,6 +100,7 @@ claude-music-skills/
 │   └── youtube-to-spotify/
 │       └── SKILL.md        ← YouTube → Spotify
 ├── LICENSE
+├── PRIVACY.md              ← what the skills access and where data goes
 └── README.md
 ```
 

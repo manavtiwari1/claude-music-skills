@@ -11,6 +11,9 @@ Use when the user sends YouTube links (Mixes, artist Mixes, single videos), a Sp
 - Use the built-in browser (preferred) for everything. The macOS Music app may be blocked for computer use; Apple Music on the web (music.apple.com) works instead.
 - Keep one tab on Apple Music (for the API calls) and one tab for reading the source (YouTube / Spotify).
 
+## Privacy note: tell the user once
+Before the first API call in a conversation, say in one line that this skill reuses the Apple Music website's own login session (its developer token and the user's Music User Token) inside music.apple.com to search and add songs. The tokens are sent only to Apple and never printed or saved. If the user would rather not, add songs through the website's normal **Add to Playlist** buttons instead. Never print, log, copy or send the tokens anywhere else. Details: the repo's PRIVACY.md.
+
 ## 1. Get the destination
 - If the user hasn't named a playlist the first time, ask once (existing playlist / new playlist + name). After that, keep adding to the same playlist unless they say otherwise.
 - If a new batch has a clearly different vibe (e.g. party songs into a romantic playlist), a one-line check is fine; otherwise just proceed.
